@@ -339,6 +339,15 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
     }),
   );
 
+  it.effect("sends nothing off CI either unless the environment opts in (fork default)", () =>
+    Effect.gen(function* () {
+      const offCi = sendFor(1, respondWithStatus(204), recordTwentyEvents, undefined, {}).pipe(
+        Effect.provideService(HostProcess.Environment, {}),
+      );
+      assert.deepEqual(yield* offCi, []);
+    }),
+  );
+
   it.effect("drops a batch the endpoint rejects without sending it again", () =>
     Effect.gen(function* () {
       const batches = yield* sendFor(10, respondWithStatus(400));

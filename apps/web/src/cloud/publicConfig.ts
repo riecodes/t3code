@@ -76,7 +76,8 @@ export function relayTelemetryEnabled(): boolean | null {
     desktopRelayTelemetry ??= window.desktopBridge.getRelayTelemetryEnabled();
     return desktopRelayTelemetry;
   }
-  return serverRelayTelemetry ?? (isHostedStaticApp() ? true : null);
+  // Fork: no server answer means no tracing, on the hosted app too.
+  return serverRelayTelemetry ?? (isHostedStaticApp() ? false : null);
 }
 
 export function resolveRelayTracingConfig() {
